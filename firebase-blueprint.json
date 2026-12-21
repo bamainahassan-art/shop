@@ -1,0 +1,203 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "General merchandise product listed in the Ahlul Bait Shopping Complex catalogue.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 160, "pattern": "^[a-z0-9\\-]+$" },
+        "description": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categoryName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "priceNaira": { "type": "number", "description": "Price in Nigerian Naira (NGN). 0 means enquire for price." },
+        "showPrice": { "type": "boolean" },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "altText": { "type": "string", "maxLength": 160 },
+        "variations": { "type": "array", "description": "Up to 10 product variations (sizes, colors, pack sizes)." },
+        "availability": { "type": "string", "enum": ["in_stock", "low_stock", "out_of_stock", "coming_soon"] },
+        "isFeatured": { "type": "boolean" },
+        "isLatest": { "type": "boolean" },
+        "isSpecialOffer": { "type": "boolean" },
+        "offerLabel": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["name", "slug", "description", "categoryId", "categoryName", "priceNaira", "showPrice", "availability", "isFeatured", "isLatest", "isSpecialOffer", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Editable product category for general merchandise.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 100, "pattern": "^[a-z0-9\\-]+$" },
+        "description": { "type": "string", "maxLength": 400 },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "description", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "Banner": {
+      "title": "Banner",
+      "description": "Homepage promotional or welcome banner.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "subtitle": { "type": "string", "maxLength": 320 },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "ctaLabel": { "type": "string", "maxLength": 60 },
+        "ctaTarget": { "type": "string", "maxLength": 200 },
+        "isActive": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "subtitle", "ctaLabel", "ctaTarget", "isActive", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "Enquiry": {
+      "title": "Enquiry",
+      "description": "Customer enquiry submitted via the Contact Us page. Contains PII; strictly restricted to admins for read/update/delete.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "phone": { "type": "string", "minLength": 7, "maxLength": 30 },
+        "email": { "type": "string", "maxLength": 160 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["new", "reviewed", "responded", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "phone", "subject", "message", "status", "createdAt", "updatedAt"]
+    },
+    "Testimonial": {
+      "title": "Testimonial",
+      "description": "Customer review or editable placeholder testimonial.",
+      "type": "object",
+      "properties": {
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "location": { "type": "string", "maxLength": 100 },
+        "quote": { "type": "string", "minLength": 5, "maxLength": 800 },
+        "permissionGranted": { "type": "boolean" },
+        "isPublished": { "type": "boolean" },
+        "isPlaceholder": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerName", "quote", "permissionGranted", "isPublished", "isPlaceholder", "createdAt", "updatedAt"]
+    },
+    "Faq": {
+      "title": "Faq",
+      "description": "Frequently asked question and editable answer.",
+      "type": "object",
+      "properties": {
+        "question": { "type": "string", "minLength": 5, "maxLength": 240 },
+        "answer": { "type": "string", "minLength": 5, "maxLength": 1500 },
+        "sortOrder": { "type": "number" },
+        "isPublished": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["question", "answer", "sortOrder", "isPublished", "createdAt", "updatedAt"]
+    },
+    "GalleryItem": {
+      "title": "GalleryItem",
+      "description": "Photograph or editable visual entry for the Gallery page.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "caption": { "type": "string", "maxLength": 300 },
+        "section": { "type": "string", "enum": ["shop", "products", "activities", "new_arrivals", "promotions"] },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "altText": { "type": "string", "maxLength": 160 },
+        "isPlaceholder": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "section", "imageUrl", "isPlaceholder", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "BusinessSettings": {
+      "title": "BusinessSettings",
+      "description": "Official editable business contact, WhatsApp, operating hours, and About Us profile.",
+      "type": "object",
+      "properties": {
+        "businessName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "tagline": { "type": "string", "maxLength": 160 },
+        "category": { "type": "string", "maxLength": 100 },
+        "address": { "type": "string", "maxLength": 260 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "whatsapp": { "type": "string", "maxLength": 30 },
+        "email": { "type": "string", "maxLength": 160 },
+        "websiteUrl": { "type": "string", "maxLength": 200 },
+        "operatingHours": { "type": "string", "maxLength": 400 },
+        "aboutIntro": { "type": "string", "maxLength": 1200 },
+        "mission": { "type": "string", "maxLength": 800 },
+        "vision": { "type": "string", "maxLength": 800 },
+        "coreValues": { "type": "string", "maxLength": 1200 },
+        "qualityCommitment": { "type": "string", "maxLength": 1000 },
+        "servicePhilosophy": { "type": "string", "maxLength": 1000 },
+        "mapQuery": { "type": "string", "maxLength": 200 },
+        "facebookUrl": { "type": "string", "maxLength": 300 },
+        "instagramUrl": { "type": "string", "maxLength": 300 },
+        "twitterUrl": { "type": "string", "maxLength": 300 },
+        "whatsappOrderTemplate": { "type": "string", "maxLength": 600 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessName", "address", "phone", "whatsapp", "email", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized administrator record keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 160 },
+        "role": { "type": "string", "enum": ["admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Publicly readable merchandise catalogue; admin-only writes."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Publicly readable product categories; admin-only writes."
+    },
+    "/banners/{bannerId}": {
+      "schema": { "$ref": "#/entities/Banner" },
+      "description": "Publicly readable active homepage banners; admin-only writes."
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/Enquiry" },
+      "description": "Write-only public enquiry dropbox; admin-only read/update/delete."
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": { "$ref": "#/entities/Testimonial" },
+      "description": "Published testimonials publicly readable; admin-only writes."
+    },
+    "/faqs/{faqId}": {
+      "schema": { "$ref": "#/entities/Faq" },
+      "description": "Published FAQs publicly readable; admin-only writes."
+    },
+    "/gallery/{itemId}": {
+      "schema": { "$ref": "#/entities/GalleryItem" },
+      "description": "Public gallery items; admin-only writes."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/BusinessSettings" },
+      "description": "Business settings document (business); publicly readable, admin-only writes."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized admin UIDs; admin-only read/write."
+    }
+  }
+}

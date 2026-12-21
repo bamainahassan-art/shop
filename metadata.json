@@ -1,0 +1,6 @@
+{
+  "name": "Ahlul Bait Shopping Complex",
+  "description": "Official online storefront for Ahlul Bait Shopping Complex in Bamaina Town, Birnin Kudu L.G.A, Jigawa State, Nigeria. Browse quality general merchandise and order easily via WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
